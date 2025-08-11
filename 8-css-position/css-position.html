@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Position</title>
+  <style>
+    
+    body {
+      padding: 24px;
+    }
+
+    .static-position pre{
+      background-color:darkgoldenrod;
+    }
+
+    .relative-position pre {
+      background-color: indianred;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <h2>What is CSS position?</h2>
+    <p>
+      The CSS position property is used to control how an element is placed on a web page. It allows you to position elements at specific locations outside of the normal document flow.
+      There are five main values you can assign to the position property:
+    </p>
+    <ul>
+      <li> static (Default)</li>
+      <li> relative</li>
+      <li> absolute</li>
+      <li> fixed</li>
+      <li> sticky</li>
+    </ul>
+    
+      To control an element's position after setting position (other than static), you will use the top, bottom, left, and right properties.
+    </p>
+  </div>
+
+  <hr>
+
+  <div class="static-position" style="margin-bottom: 30px;">
+    <h3>Position: static</h3>
+    <ul>
+      <li><strong>Default</strong>: This is the default value for all HTML elements.</li>
+      <li>
+        <strong>Behavior</strong>: The element is positioned according to the normal document flow. This means it will appear in the order it's written in the HTML.
+      </li>
+      <li>
+        top, bottom, left, right: These properties have no effect on an element with position: static;.
+      </li>
+    </ul>
+    <p>Example:</p>
+    <pre><code>
+      &lt;style&gt;
+          .box-static {
+            position: static;
+            background-color: lightblue;
+            padding: 20px;
+            margin: 10px;
+          }
+      &lt;/style&gt;
+
+      &lt;div class="box-static"&gt;Static Box 1&lt;/div&gt;
+      &lt;div class="box-static"&gt;Static Box 2&lt;/div&gt;
+    </code></pre>
+    <p>Both boxes will appear one after another in the normal flow.</p>
+  </div>
+  
+  <div class="relative-position" style="margin-bottom: 30px;">
+    <h3>Position: relative</h3>
+    <ul>
+      <li><strong>Behavior</strong> The element is positioned relative to its own normal position in the document flow.</li>
+      <li>
+        top, bottom, left, right: These properties shift the element from its normal position. The space left by the element in its original position is preserved, and other elements will not fill this gap.
+      </li>
+    </ul>
+    <p>Example:</p>
+    <pre><code>
+      &lt;style&gt;
+        .box-relative {
+          position: relative;
+          top: 20px;    /* Shifts 20px down from its normal position */
+          left: 30px;   /* Shifts 30px to the right from its normal position */
+          background-color: lightgreen;
+          padding: 20px;
+          margin: 10px;
+        }
+        .box-static-after {
+          background-color: lightcoral;
+          padding: 20px;
+          margin: 10px;
+        }
+      &lt;/style&gt;
+
+      &lt;div class="box-relative"&gt;Relative Box&lt;/div&gt;
+      &lt;div class="box-static-after"&gt;Static Box After It&lt;/div&gt;
+    </code></pre>
+    <p>The "Relative Box" will be shifted, but the "Static Box After It" will still appear as if the "Relative Box" were in its original place, leaving a gap.</p>
+  </div>
+
+<!-- 
+3. position: absolute;
+Behavior: The element is removed from the normal document flow. This means other elements will position themselves as if the absolute element doesn't exist.
+
+Reference Point: An absolute element is positioned relative to its nearest positioned ancestor (an ancestor with a position other than static, i.e., relative, absolute, fixed, or sticky).
+
+If there are no positioned ancestors, the element will be positioned relative to the <body> element.
+
+top, bottom, left, right: These properties determine its position relative to that reference point.
+
+Example:
+
+HTML
+
+<style>
+  .parent-relative {
+    position: relative; /* This is the reference for .box-absolute */
+    width: 300px;
+    height: 150px;
+    border: 2px dashed blue;
+    margin: 50px;
+    padding: 10px;
+  }
+  .box-absolute {
+    position: absolute;
+    top: 20px;    /* 20px from the top of .parent-relative */
+    right: 20px;  /* 20px from the right of .parent-relative */
+    background-color: yellow;
+    padding: 15px;
+  }
+  .normal-flow {
+    background-color: lightgray;
+    padding: 10px;
+  }
+</style>
+
+<div class="normal-flow">Element in normal flow before parent.</div>
+<div class="parent-relative">
+  This is the parent with position: relative.
+  <div class="box-absolute">Absolute Box</div>
+</div>
+<div class="normal-flow">Element in normal flow after parent.</div>
+The "Absolute Box" will float on top of the "Parent Relative," and the "Element in normal flow after parent" will be positioned as if the "Absolute Box" was not there.
+
+4. position: fixed;
+Behavior: The element is removed from the normal document flow.
+
+Reference Point: The element is positioned relative to the browser viewport. This means it will stay in the same place even if the page is scrolled.
+
+top, bottom, left, right: These properties determine its position relative to the viewport.
+
+Example:
+
+HTML
+
+<style>
+  .header-fixed {
+    position: fixed;
+    top: 0;           /* Always at the top of the viewport */
+    left: 0;          /* Always at the left of the viewport */
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    z-index: 1000; /* Ensures it's on top of other elements */
+  }
+  body {
+    padding-top: 60px; /* Give space so content isn't covered by the fixed header */
+    height: 1500px; /* Make the page long enough to scroll */
+  }
+</style>
+
+<div class="header-fixed">This header is always visible</div>
+<p>Scroll down to see the header stay in place...</p>
+<p style="margin-top: 500px;">This is more content.</p>
+<p style="margin-top: 500px;">And this is the bottom of the page.</p>
+The "fixed" header will remain at the top of the browser window as you scroll the page.
+
+5. position: sticky;
+Behavior: The element is positioned according to the normal document flow until a certain scroll position is reached, at which point it "sticks" to the viewport.
+
+Reference Point: Initially, it's relative to its normal position. Once it "sticks," it becomes relative to the viewport.
+
+top, bottom, left, right: These properties determine where the element will stick to the viewport.
+
+Important: position: sticky; requires one of the top, bottom, left, or right properties to function.
+
+Example:
+
+HTML
+
+<style>
+  .sticky-header {
+    position: sticky;
+    top: 0; /* It will stick to the top of the viewport when scrolled */
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    z-index: 99;
+  }
+  .content-section {
+    height: 300px; /* To make the content scrollable */
+    background-color: #f0f0f0;
+    margin-bottom: 10px;
+    padding: 20px;
+    border: 1px solid #ccc;
+  }
+</style>
+
+<div class="content-section">Content Section 1</div>
+<div class="sticky-header">This Header Will Stick</div>
+<div class="content-section">Content Section 2</div>
+<div class="content-section">Content Section 3</div>
+<div class="content-section">Content Section 4</div>
+As you scroll the page, the "sticky" header will scroll with the content until it reaches the top of the viewport (top: 0;), where it will then act like a fixed element until its parent element is no longer in view.
+
+Supplementary Properties (top, bottom, left, right, z-index)
+top, bottom, left, right: Used with any position value (except static) to define an offset from the reference edge.
+
+z-index: Controls the stacking order of positioned elements (relative, absolute, fixed, sticky). Elements with a higher z-index appear on top of elements with a lower z-index.  
+-->
+
+
+</body>
+</html>

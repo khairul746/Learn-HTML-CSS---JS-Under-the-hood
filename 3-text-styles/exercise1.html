@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 5vmin;
+      padding: 3vmin;
+    }
+    
+    .course {
+      font-family: Verdana;
+      margin: 5vmin;
+    }
+    .course-title {
+      font-weight: bold;
+      margin-bottom: 1px;
+    }
+
+    .course-level {
+      font-size: small;
+      color: grey;
+      margin-bottom: 12px;
+    }
+
+    .course-desc {
+      font-size: small;
+      margin-bottom: 12px;
+    }
+
+    .take-course {
+      padding: 2vmin;
+      border: none;
+      border-radius: 1vmin;
+      color: white;
+      background-color: rgb(14, 148, 14);
+      cursor: pointer;
+      transition: opacity 0.5s;
+    }
+
+    .take-course:hover {
+      opacity: 0.6;
+    }
+
+    .take-course:active {
+      background-color: grey;
+    }
+
+    .currency {
+      font-family: Arial;
+      margin: 5vmin;
+    }
+
+    strong {
+      font-size: 26px;
+      font-weight: 300;
+    }
+    .usd {
+      color: grey;
+      margin-left: 4px;
+    }
+
+    .currency-change {
+      margin-top: 4px;
+      color: green;
+    }
+
+    .currency-last-time {
+      margin-top: 4px;
+      color: grey
+    }
+
+    .difference {
+      color: red
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="course">
+    <p class="course-title">HTML CSS Course</p>
+    <p class="course-level">Beginner to Pro</p>
+    <p class="course-desc">In this course, we'll learn the skills you need to become a developer.</p>
+    <button class="take-course">Get Started</button>  
+  </div>
+  <hr>
+  <div class="currency">
+    <p><strong>1,049.61</strong><span class="usd">USD</span></p>
+    <p class="currency-change">+18.05 (1.75%) today</p>
+    <p class="currency-last-time">After hours 1,048.00 <span class="difference">-1.61 (0.15%)</span></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Example</title>
+  <style>
+    .flex-container {
+      display: flex;
+      flex-direction: row;
+      border: 1px solid;
+      height: 48px;
+    }
+
+    .flex-container div {
+      width: 65px;
+    }
+  </style>
+</head>
+<body>
+  <div class="flex-container">
+    
+    <div style="background-color: aqua;">div 1</div>
+
+    <div style="background-color: blueviolet;">div 1</div>
+
+  </div>
+
+  <div class="flex-container" style="margin-top: 50px; justify-content:space-evenly; align-items:center;">
+    
+    <div style="background-color: aqua;">div 1</div>
+
+    <div style="background-color: blueviolet;">div 2</div>
+
+    <div style="background-color: aqua;">div 3</div>
+  </div>
+</body>
+</html>

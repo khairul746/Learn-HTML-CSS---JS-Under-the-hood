@@ -1,0 +1,35 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 4vmax;
+  font-family: "Source Sans 3", sans-serif;
+}
+
+.email {
+  margin-bottom: 2vmax;
+}
+
+.bar {
+  width: 80vmin;
+  height: 30px;
+  border: 1px solid;
+  border-radius: 5px;
+  margin-bottom: 2vmax;
+  padding: 3vmin;
+  display: block;
+}
+
+button {
+  color: white;
+  background-color: #0077B5;
+  border: none;
+  border-radius: 30px;
+  padding: 12px;
+  margin-top: 2vmax;
+  width: 80vmin;
+  font-size: 16px;
+}
